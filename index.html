@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOTS Examination: Global Issues & Sustainable Development</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #eaeaea;
+            line-height: 1.6;
+        }
+        
+        .exam-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(233,69,96,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .header h1 {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.5em;
+            color: #e94560;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h2 {
+            font-size: 1.2em;
+            color: #a0a0a0;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .exam-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #e94560;
+        }
+        
+        .info-card label {
+            display: block;
+            font-size: 0.85em;
+            color: #a0a0a0;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .info-card input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 1.1em;
+            padding: 5px 0;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .info-card input:focus {
+            border-color: #e94560;
+        }
+        
+        .section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.08);
+            position: relative;
+        }
+        
+        .section-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.8em;
+            color: #e94560;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-desc {
+            color: #a0a0a0;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+        
+        .question {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 3px solid #0f3460;
+            transition: all 0.3s ease;
+        }
+        
+        .question:hover {
+            border-left-color: #e94560;
+            transform: translateX(5px);
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: #e94560;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 600;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+        
+        .question-text {
+            font-size: 1.05em;
+            margin-bottom: 15px;
+            color: #f0f0f0;
+        }
+        
+        .real-world-tag {
+            display: inline-block;
+            background: rgba(15, 52, 96, 0.6);
+            color: #74b9ff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            margin-bottom: 10px;
+            border: 1px solid rgba(116, 185, 255, 0.3);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-left: 40px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        
+        .option:hover {
+            background: rgba(233,69,96,0.1);
+            border-color: rgba(233,69,96,0.3);
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 12px;
+            accent-color: #e94560;
+        }
+        
+        .identification-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1em;
+            margin-left: 40px;
+            transition: border-color 0.3s;
+        }
+        
+        .identification-input:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+        
+        .hots-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8em;
+            color: #ffd700;
+            margin-left: 10px;
+            font-weight: 500;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #e94560 0%, #c23a51 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(233,69,96,0.4);
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #e94560;
+            z-index: 1000;
+            transition: width 0.3s;
+        }
+        
+        /* Results Section Styles */
+        .results-container {
+            display: none;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(233,69,96,0.3);
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#e94560 calc(var(--score) * 1%), rgba(255,255,255,0.1) 0);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            background: #1a1a2e;
+            border-radius: 50%;
+        }
+        
+        .score-text {
+            position: relative;
+            z-index: 1;
+            font-size: 3em;
+            font-weight: 700;
+            color: #e94560;
+        }
+        
+        .grade-badge {
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        
+        .grade-a { background: #00b894; color: white; }
+        .grade-b { background: #0984e3; color: white; }
+        .grade-c { background: #fdcb6e; color: black; }
+        .grade-d { background: #e17055; color: white; }
+        .grade-f { background: #d63031; color: white; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border-top: 3px solid #e94560;
+        }
+        
+        .stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #e94560;
+        }
+        
+        .stat-label {
+            color: #a0a0a0;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .answer-key-section {
+            margin-top: 40px;
+        }
+        
+        .answer-key-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.8em;
+            color: #74b9ff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .answer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+        }
+        
+        .answer-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        
+        .answer-item.correct {
+            border-left-color: #00b894;
+            background: rgba(0, 184, 148, 0.1);
+        }
+        
+        .answer-item.incorrect {
+            border-left-color: #e94560;
+            background: rgba(233, 69, 96, 0.1);
+        }
+        
+        .answer-item.missed {
+            border-left-color: #fdcb6e;
+            background: rgba(253, 203, 110, 0.1);
+        }
+        
+        .ans-num {
+            font-weight: 700;
+            margin-right: 10px;
+            color: #74b9ff;
+            min-width: 30px;
+        }
+        
+        .ans-content {
+            flex: 1;
+        }
+        
+        .your-answer {
+            font-size: 0.9em;
+            color: #a0a0a0;
+        }
+        
+        .correct-answer {
+            font-weight: 600;
+            color: #00b894;
+        }
+        
+        .answer-item.incorrect .your-answer {
+            color: #e94560;
+            text-decoration: line-through;
+        }
+        
+        .performance-analysis {
+            background: rgba(116, 185, 255, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 1px solid rgba(116, 185, 255, 0.2);
+        }
+        
+        .analysis-title {
+            font-size: 1.3em;
+            color: #74b9ff;
+            margin-bottom: 15px;
+        }
+        
+        .strength-weakness {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .sw-box {
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .strength {
+            background: rgba(0, 184, 148, 0.1);
+            border-left: 4px solid #00b894;
+        }
+        
+        .weakness {
+            background: rgba(233, 69, 96, 0.1);
+            border-left: 4px solid #e94560;
+        }
+        
+        .retake-btn {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            margin-top: 20px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .scenario-box {
+            background: rgba(116, 185, 255, 0.1);
+            border-left: 4px solid #74b9ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+        
+        .toggle-answers-btn {
+            background: rgba(116, 185, 255, 0.2);
+            color: #74b9ff;
+            border: 1px solid #74b9ff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s;
+        }
+        
+        .toggle-answers-btn:hover {
+            background: rgba(116, 185, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="exam-container">
+        <div class="header">
+            <h1>HOTS Examination</h1>
+            <h2>Chapter 5: Global Issues that Concern Schools and Society</h2>
+        </div>
+        
+        <!-- Results Container (Hidden initially) -->
+        <div id="resultsContainer" class="results-container">
+            <div class="score-display">
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-text" id="scoreText">0/50</div>
+                </div>
+                <div class="grade-badge" id="gradeBadge">F</div>
+                <h2 style="margin-top: 20px; color: #eaeaea;">Performance Summary</h2>
+                <p id="studentInfoDisplay" style="color: #a0a0a0; margin-top: 10px;"></p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Correct Answers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="incorrectCount">0</div>
+                    <div class="stat-label">Incorrect Answers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="unansweredCount">0</div>
+                    <div class="stat-label">Unanswered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="percentageScore">0%</div>
+                    <div class="stat-label">Percentage</div>
+                </div>
+            </div>
+            
+            <div class="performance-analysis">
+                <div class="analysis-title">📊 Performance Analysis</div>
+                <div class="strength-weakness">
+                    <div class="sw-box strength">
+                        <strong>✓ Strengths</strong>
+                        <ul id="strengthList" style="margin-top: 10px; padding-left: 20px;">
+                            <li>Complete the exam to see analysis</li>
+                        </ul>
+                    </div>
+                    <div class="sw-box weakness">
+                        <strong>✗ Areas for Improvement</strong>
+                        <ul id="weaknessList" style="margin-top: 10px; padding-left: 20px;">
+                            <li>Complete the exam to see analysis</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-key-section">
+                <div class="answer-key-title">🔑 Detailed Answer Key</div>
+                <button class="toggle-answers-btn" onclick="toggleAnswers()">Show/Hide Detailed Answers</button>
+                <div id="answerKey" class="answer-grid" style="display: none;">
+                    <!-- Answers populated by JavaScript -->
+                </div>
+            </div>
+            
+            <button class="submit-btn retake-btn" onclick="retakeExam()">Retake Examination</button>
+        </div>
+
+        <!-- Exam Form -->
+        <div id="examForm">
+            <div class="exam-info">
+                <div class="info-card">
+                    <label>Student Name</label>
+                    <input type="text" id="studentName" placeholder="Enter full name">
+                </div>
+                <div class="info-card">
+                    <label>Section</label>
+                    <input type="text" id="section" placeholder="e.g., BSED-4A">
+                </div>
+                <div class="info-card">
+                    <label>Date</label>
+                    <input type="date" id="examDate">
+                </div>
+                <div class="info-card">
+                    <label>Items</label>
+                    <input type="text" value="50 Items" readonly>
+                </div>
+            </div>
+
+            <!-- SECTION I: IDENTIFICATION (Items 1-15) -->
+            <div class="section">
+                <h3 class="section-title">Section I: Identification <span style="font-size:0.6em; color:#a0a0a0;">(15 items)</span></h3>
+                <p class="section-desc">Identify the term being described. Write your answer in the space provided.</p>
+                
+                <div class="question">
+                    <span class="question-number">1</span>
+                    <span class="hots-indicator">⭐ Analyze</span>
+                    <div class="real-world-tag">Real World: Policy Making</div>
+                    <p class="question-text">The 17-point blueprint adopted by the UN in 2015 to achieve a better and more sustainable future for all, addressing poverty, inequality, and climate change by 2030.</p>
+                    <input type="text" class="identification-input" id="q1" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">2</span>
+                    <span class="hots-indicator">⭐ Evaluate</span>
+                    <div class="real-world-tag">Real World: Environmental Science</div>
+                    <p class="question-text">The phenomenon described as the estimated increase in global temperatures from 2.6 to 4.8 degrees Celsius by 2100, causing severe weather and resource crises.</p>
+                    <input type="text" class="identification-input" id="q2" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">3</span>
+                    <span class="hots-indicator">⭐ Apply</span>
+                    <div class="real-world-tag">Real World: Philippine Statistics</div>
+                    <p class="question-text">According to the 2013 FLEMSS, the Philippines achieved this percentage in functional literacy rate, indicating nine out of ten Filipinos aged 10-64 could cope with daily life demands.</p>
+                    <input type="text" class="identification-input" id="q3" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">4</span>
+                    <span class="hots-indicator">⭐ Analyze</span>
+                    <div class="real-world-tag">Real World: Public Health</div>
+                    <p class="question-text">The condition affecting 795 million people worldwide who do not have enough to eat, requiring long-term poverty eradication strategies.</p>
+                    <input type="text" class="identification-input" id="q4" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">5</span>
+                    <span class="hots-indicator">⭐ Evaluate</span>
+                    <div class="real-world-tag">Real World: Governance</div>
+                    <p class="question-text">The practice including graft, bribery, embezzlement, and nepotism that ranked the Philippines 94th out of 177 countries in Transparency International's 2013 index.</p>
+                    <input type="text" class="identification-input" id="q5" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">6</span>
+                    <span class="hots-indicator">⭐ Create</span>
+                    <div class="real-world-tag">Real World: Community Development</div>
+                    <p class="question-text">The term for the harmful use of psychoactive substances including alcohol and illicit drugs, affecting 185 million people globally over age 15.</p>
+                    <input type="text" class="identification-input" id="q6" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">7</span>
+                    <span class="hots-indicator">⭐ Analyze</span>
+                    <div class="real-world-tag">Real World: Human Rights</div>
+                    <p class="question-text">The form of violence occurring when someone uses an individual's spiritual beliefs to manipulate, dominate, or control that person.</p>
+                    <input type="text" class="identification-input" id="q7" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">8</span>
+                    <span class="hots-indicator">⭐ Apply</span>
+                    <div class="real-world-tag">Real World: Labor Economics</div>
+                    <p class="question-text">The Philippine economic indicator that averaged 8.34% from 1994-2019, reaching a record low of 4.7% in Q4 2019.</p>
+                    <input type="text" class="identification-input" id="q8" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">9</span>
+                    <span class="hots-indicator">⭐ Evaluate</span>
+                    <div class="real-world-tag">Real World: Education Policy</div>
+                    <p class="question-text">The global issue affecting 72 million children of primary school age who are not enrolled, attributed to inequality, marginalization, and poverty.</p>
+                    <input type="text" class="identification-input" id="q9" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">10</span>
+                    <span class="hots-indicator">⭐ Analyze</span>
+                    <div class="real-world-tag">Real World: Environmental Engineering</div>
+                    <p class="question-text">The global issue encompassing ocean litter, pesticides, air contamination, light pollution, and noise pollution affecting over one billion people's access to clean water.</p>
+                    <input type="text" class="identification-input" id="q10" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">11</span>
+                    <span class="hots-indicator">⭐ Create</span>
+                    <div class="real-world-tag">Real World: International Relations</div>
+                    <p class="question-text">The organization described as working toward increasing global well-being through regional partnerships and security representatives.</p>
+                    <input type="text" class="identification-input" id="q11" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">12</span>
+                    <span class="hots-indicator">⭐ Apply</span>
+                    <div class="real-world-tag">Real World: Social Work</div>
+                    <p class="question-text">The form of violence occurring when someone says or does something to make a person feel stupid or worthless, distinct from physical harm.</p>
+                    <input type="text" class="identification-input" id="q12" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">13</span>
+                    <span class="hots-indicator">⭐ Evaluate</span>
+                    <div class="real-world-tag">Real World: Global Statistics</div>
+                    <p class="question-text">The top global issue according to millennials in the World Economic Forum's Global Shapers Survey, affecting 48.8% of respondents' concerns.</p>
+                    <input type="text" class="identification-input" id="q13" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">14</span>
+                    <span class="hots-indicator">⭐ Analyze</span>
+                    <div class="real-world-tag">Real World: Nutrition Science</div>
+                    <p class="question-text">The comprehensive term including undernutrition, inadequate vitamins, overweight, obesity, and diet-related noncommunicable diseases.</p>
+                    <input type="text" class="identification-input" id="q14" placeholder="Your answer...">
+                </div>
+
+                <div class="question">
+                    <span class="question-number">15</span>
+                    <span class="hots-indicator">⭐ Create</span>
+                    <div class="real-world-tag">Real World: Peace Studies</div>
+                    <p class="question-text">The global issue causing fear, insecurity, violence, and death through attacks on innocent people without warning, requiring national security prioritization.</p>
+                    <input type="text" class="identification-input" id="q15" placeholder="Your answer...">
+                </div>
+            </div>
+
+            <!-- SECTION II: MULTIPLE CHOICE (Items 16-35) -->
+            <div class="section">
+                <h3 class="section-title">Section II: Multiple Choice <span style="font-size:0.6em; color:#a0a0a0;">(20 items)</span></h3>
+                <p class="section-desc">Choose the best answer. Each question requires analysis, evaluation, and application of concepts to real-world scenarios.</p>
+
+                <div class="question">
+                    <span class="question-number">16</span>
+                    <span class="hots-indicator">⭐ Analyze</span>
+                    <div class="real-world-tag">Real World: Climate Policy</div>
+                    <p class="question-text">A coastal city in the Philippines experiences increasingly severe typhoons and sea-level rise. Which SDG directly addresses their need for climate adaptation strategies?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q16" value="a"> A) SDG 1: No Poverty</label>
+                        <label class="option"><input type="radio" name="q16" value="b"> B) SDG 11: Sustainable Cities</label>
+                        <label class="option"><input type="radio" name="q16" value="c"> C) SDG 13: Climate Action</label>
+                        <label class="option"><input type="radio" name="q16" value="d"> D) SDG 14: Life Below Water</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">17</span>
+                    <span class="hots-indicator">⭐ Evaluate</span>
+                    <div class="real-world-tag">Real World: Educational Economics</div>
+                    <p class="question-text">A rural community has high dropout rates because children must work to support their families. Which global issue creates this cycle of educational deprivation?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q17" value="a"> A) Government Corruption</label>
+                        <label class="option"><input type="radio" name="q17" value="b"> B) Poverty and Lack of Economic Opportunity</label>
+                        <label class="option"><input type="radio" name="q17" value="c"> C) Religious Conflicts</label>
+                        <label class="option"><input type="radio" name="q17" value="d"> D) Terrorism</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">18</span>
+                    <span class="hots-indicator">⭐ Apply</span>
+                    <div class="real-world-tag">Real World: Public Administration</div>
+                    <p class="question-text">The Philippines' 94th ranking in the 2013 Corruption Perception Index suggests which critical challenge for national development?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q18" value="a"> A) High functional literacy rates</label>
+                        <label class="option"><input type="radio" name="q18" value="b"> B) Erosion of political and economic development</label>
+                        <label class="option"><input type="radio" name="q18" value="c"> C) Successful employment generation</label>
+                        <label class="option"><input type="radio" name="q18" value="d"> D) Effective climate change mitigation</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">19</span>
+                    <span class="hots-indicator">⭐ Analyze</span>
+                    <div class="real-world-tag">Real World: Healthcare Systems</div>
+                    <p class="question-text">A country has sufficient food production but still reports millions of hungry citizens. Which factor best explains this paradox?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q19" value="a"> A) Climate change affecting crops</label>
+                        <label class="option"><input type="radio" name="q19" value="b"> B) Unequal distribution and access due to poverty</label>
+                        <label class="option"><input type="radio" name="q19" value="c"> C) Lack of agricultural technology</label>
+                        <label class="option"><input type="radio" name="q19" value="d"> D) Overpopulation</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">20</span>
+                    <span class="hots-indicator">⭐ Evaluate</span>
+                    <div class="real-world-tag">Real World: Labor Market Analysis</div>
+                    <p class="question-text">The Philippine unemployment rate dropped to 4.7% in Q4 2019 from an average of 8.34%. What does this trend indicate?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q20" value="a"> A) Increase in poverty levels</label>
+                        <label class="option"><input type="radio" name="q20" value="b"> B) Improved economic opportunities and education alignment</label>
+                        <label class="option"><input type="radio" name="q20" value="c"> C) Rise in substance abuse cases</label>
+                        <label class="option"><input type="radio" name="q20" value="d"> D) Increase in government corruption</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">21</span>
+                    <span class="hots-indicator">⭐ Create</span>
+                    <div class="real-world-tag">Real World: Conflict Resolution</div>
+                    <p class="question-text">In a community where religious differences lead to violent clashes, which form of violence is primarily manifested?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q21" value="a"> A) Emotional Violence</label>
+                        <label class="option"><input type="radio" name="q21" value="b"> B) Spiritual/Cultural Violence</label>
+                        <label class="option"><input type="radio" name="q21" value="c"> C) Psychological Violence</label>
+                        <label class="option"><input type="radio" name="q21" value="d"> D) Sexual Violence</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">22</span>
+                    <span class="hots-indicator">⭐ Apply</span>
+                    <div class="real-world-tag">Real World: Environmental Engineering</div>
+                    <p class="question-text">A factory releases toxic waste into a river, affecting downstream communities' water supply. This scenario best exemplifies:</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q22" value="a"> A) Climate change</label>
+                        <label class="option"><input type="radio" name="q22" value="b"> B) Water pollution affecting food security</label>
+                        <label class="option"><input type="radio" name="q22" value="c"> C) Natural disaster</label>
+                        <label class="option"><input type="radio" name="q22" value="d"> D) Economic inequality</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">23</span>
+                    <span class="hots-indicator">⭐ Analyze</span>
+                    <div class="real-world-tag">Real World: International Security</div>
+                    <p class="question-text">Following a terrorist attack, a government increases surveillance and military presence. Which global issue response strategy is being implemented?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q23" value="a"> A) Poverty reduction</label>
+                        <label class="option"><input type="radio" name="q23" value="b"> B) National security prioritization</label>
+                        <label class="option"><input type="radio" name="q23" value="c"> C) Educational reform</label>
+                        <label class="option"><input type="radio" name="q23" value="d"> D) Climate adaptation</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">24</span>
+                    <span class="hots-indicator">⭐ Evaluate</span>
+                    <div class="real-world-tag">Real World: Social Psychology</div>
+                    <p class="question-text">A manager constantly belittles an employee's ideas in meetings, causing anxiety and reduced performance. This demonstrates:</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q24" value="a"> A) Physical violence</label>
+                        <label class="option"><input type="radio" name="q24" value="b"> B) Emotional violence</label>
+                        <label class="option"><input type="radio" name="q24" value="c"> C) Spiritual violence</label>
+                        <label class="option"><input type="radio" name="q24" value="d"> D) Cultural violence</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">25</span>
+                    <span class="hots-indicator">⭐ Create</span>
+                    <div class="real-world-tag">Real World: Sustainable Development</div>
+                    <p class="question-text">Which combination of SDGs must be addressed simultaneously to effectively solve substance abuse in marginalized communities?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q25" value="a"> A) SDG 1 (No Poverty), SDG 3 (Good Health), SDG 4 (Quality Education)</label>
+                        <label class="option"><input type="radio" name="q25" value="b"> B) SDG 5 (Gender Equality) only</label>
+                        <label class="option"><input type="radio" name="q25" value="c"> C) SDG 14 (Life Below Water) and SDG 15 (Life on Land)</label>
+                        <label class="option"><input type="radio" name="q25" value="d"> D) SDG 8 (Decent Work) alone</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">26</span>
+                    <span class="hots-indicator">⭐ Analyze</span>
+                    <div class="real-world-tag">Real World: Urban Planning</div>
+                    <p class="question-text">A rapidly growing city faces overcrowding, inadequate sanitation, and unsafe housing. Which SDG provides the framework for addressing these interconnected issues?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q26" value="a"> A) SDG 6: Clean Water and Sanitation</label>
+                        <label class="option"><input type="radio" name="q26" value="b"> B) SDG 11: Sustainable Cities and Communities</label>
+                        <label class="option"><input type="radio" name="q26" value="c"> C) SDG 9: Industry, Innovation and Infrastructure</label>
+                        <label class="option"><input type="radio" name="q26" value="d"> D) All of the above</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">27</span>
+                    <span class="hots-indicator">⭐ Evaluate</span>
+                    <div class="real-world-tag">Real World: Economic Policy</div>
+                    <p class="question-text">The "trickle-down" economic theory has failed to reduce inequality in many countries. Which alternative approach aligns with SDG 10?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q27" value="a"> A) Reducing taxes for wealthy corporations</label>
+                        <label class="option"><input type="radio" name="q27" value="b"> B) Reducing inequality within and among countries through inclusive policies</label>
+                        <label class="option"><input type="radio" name="q27" value="c"> C) Privatizing all public services</label>
+                        <label class="option"><input type="radio" name="q27" value="d"> D) Eliminating minimum wage laws</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">28</span>
+                    <span class="hots-indicator">⭐ Apply</span>
+                    <div class="real-world-tag">Real World: Agricultural Development</div>
+                    <p class="question-text">A farming community adopts organic methods and crop rotation to maintain soil health. This practice contributes to which global goals?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q28" value="a"> A) SDG 2 (Zero Hunger) and SDG 15 (Life on Land)</label>
+                        <label class="option"><input type="radio" name="q28" value="b"> B) SDG 7 (Affordable Energy) only</label>
+                        <label class="option"><input type="radio" name="q28" value="c"> C) SDG 12 (Responsible Consumption) exclusively</label>
+                        <label class="option"><input type="radio" name="q28" value="d"> D) SDG 17 (Partnerships) alone</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">29</span>
+                    <span class="hots-indicator">⭐ Analyze</span>
+                    <div class="real-world-tag">Real World: Energy Policy</div>
+                    <p class="question-text">A developing nation invests in solar microgrids for rural areas previously without electricity. This initiative directly supports:</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q29" value="a"> A) SDG 7: Affordable and Clean Energy</label>
+                        <label class="option"><input type="radio" name="q29" value="b"> B) SDG 1: No Poverty through economic enablement</label>
+                        <label class="option"><input type="radio" name="q29" value="c"> C) SDG 4: Quality Education through extended study hours</label>
+                        <label class="option"><input type="radio" name="q29" value="d"> D) All of the above</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">30</span>
+                    <span class="hots-indicator">⭐ Evaluate</span>
+                    <div class="real-world-tag">Real World: Gender Studies</div>
+                    <p class="question-text">In a society where women are denied property rights and leadership positions, which form of violence and which SDG are most relevant?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q30" value="a"> A) Cultural violence and SDG 5</label>
+                        <label class="option"><input type="radio" name="q30" value="b"> B) Physical violence and SDG 3</label>
+                        <label class="option"><input type="radio" name="q30" value="c"> C) Spiritual violence and SDG 16</label>
+                        <label class="option"><input type="radio" name="q30" value="d"> D) Psychological violence and SDG 1</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">31</span>
+                    <span class="hots-indicator">⭐ Create</span>
+                    <div class="real-world-tag">Real World: Public Health</div>
+                    <p class="question-text">A community health program teaches gardening and cooking skills to low-income families. This intervention addresses root causes of:</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q31" value="a"> A) Terrorism</label>
+                        <label class="option"><input type="radio" name="q31" value="b"> B) Malnourishment and hunger through poverty reduction</label>
+                        <label class="option"><input type="radio" name="q31" value="c"> C) Climate change</label>
+                        <label class="option"><input type="radio" name="q31" value="d"> D) Government corruption</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">32</span>
+                    <span class="hots-indicator">⭐ Apply</span>
+                    <div class="real-world-tag">Real World: Ocean Conservation</div>
+                    <p class="question-text">Plastic waste accumulation in the Pacific Ocean threatens marine ecosystems and fishing industries. Which SDG targets this issue?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q32" value="a"> A) SDG 13: Climate Action</label>
+                        <label class="option"><input type="radio" name="q32" value="b"> B) SDG 14: Life Below Water</label>
+                        <label class="option"><input type="radio" name="q32" value="c"> C) SDG 6: Clean Water and Sanitation</label>
+                        <label class="option"><input type="radio" name="q32" value="d"> D) SDG 12: Responsible Consumption</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">33</span>
+                    <span class="hots-indicator">⭐ Analyze</span>
+                    <div class="real-world-tag">Real World: Educational Assessment</div>
+                    <p class="question-text">The Philippines' 90.3% functional literacy rate (2013) indicates that most Filipinos can:</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q33" value="a"> A) Only read simple words</label>
+                        <label class="option"><input type="radio" name="q33" value="b"> B) Read, write, and use numeracy skills for daily life demands</label>
+                        <label class="option"><input type="radio" name="q33" value="c"> C) Complete college education</label>
+                        <label class="option"><input type="radio" name="q33" value="d"> D) Speak multiple languages</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">34</span>
+                    <span class="hots-indicator">⭐ Evaluate</span>
+                    <div class="real-world-tag">Real World: Criminal Justice</div>
+                    <p class="question-text">A government official uses threats to silence journalists investigating corruption. This represents which combination of issues?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q34" value="a"> A) Psychological violence and erosion of accountable institutions</label>
+                        <label class="option"><input type="radio" name="q34" value="b"> B) Physical violence only</label>
+                        <label class="option"><input type="radio" name="q34" value="c"> C) Religious conflict</label>
+                        <label class="option"><input type="radio" name="q34" value="d"> D) Economic inequality</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">35</span>
+                    <span class="hots-indicator">⭐ Create</span>
+                    <div class="real-world-tag">Real World: Industrial Policy</div>
+                    <p class="question-text">A country promotes local manufacturing using renewable energy and fair labor practices. This aligns with which SDGs?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q35" value="a"> A) SDG 8 (Decent Work), SDG 9 (Industry), SDG 12 (Consumption)</label>
+                        <label class="option"><input type="radio" name="q35" value="b"> B) SDG 2 (Hunger) only</label>
+                        <label class="option"><input type="radio" name="q35" value="c"> C) SDG 16 (Peace) exclusively</label>
+                        <label class="option"><input type="radio" name="q35" value="d"> D) SDG 4 (Education) alone</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION III: SITUATIONAL ANALYSIS (Items 36-50) -->
+            <div class="section">
+                <h3 class="section-title">Section III: Situational Analysis <span style="font-size:0.6em; color:#a0a0a0;">(15 items)</span></h3>
+                <p class="section-desc">Analyze the following scenarios and select the most comprehensive solution based on HOTS principles.</p>
+
+                <div class="question">
+                    <span class="question-number">36</span>
+                    <span class="hots-indicator">⭐⭐ Synthesize</span>
+                    <div class="real-world-tag">Case Study: Urban Informal Settlement</div>
+                    <div class="scenario-box">
+                        Situation: Barangay Masikap is an informal settlement in Metro Manila with 10,000 residents. Issues include: no clean water access, children working instead of schooling, open sewage, high tuberculosis rates, and patronage politics.
+                    </div>
+                    <p class="question-text">Which integrated approach best addresses the root causes?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q36" value="a"> A) Distribute free food monthly</label>
+                        <label class="option"><input type="radio" name="q36" value="b"> B) Install water pipes, build schools with feeding programs, create livelihood training, and establish transparent community governance</label>
+                        <label class="option"><input type="radio" name="q36" value="c"> C) Relocate residents to remote areas</label>
+                        <label class="option"><input type="radio" name="q36" value="d"> D) Increase police presence</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">37</span>
+                    <span class="hots-indicator">⭐⭐ Evaluate</span>
+                    <div class="real-world-tag">Case Study: Agricultural Community</div>
+                    <div class="scenario-box">
+                        Situation: Farmer Juan's village in Bukidnon experiences erratic rainfall due to deforestation upstream. Crop yields dropped 40%, forcing youth to migrate to cities where they face unemployment and substance abuse.
+                    </div>
+                    <p class="question-text">What comprehensive strategy breaks this cycle?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q37" value="a"> A) Provide cash subsidies indefinitely</label>
+                        <label class="option"><input type="radio" name="q37" value="b"> B) Reforestation, climate-smart agriculture training, water harvesting systems, and rural enterprise development</label>
+                        <label class="option"><input type="radio" name="q37" value="c"> C) Encourage more migration to cities</label>
+                        <label class="option"><input type="radio" name="q37" value="d"> D) Ban all farming activities</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">38</span>
+                    <span class="hots-indicator">⭐⭐ Create</span>
+                    <div class="real-world-tag">Case Study: Post-Conflict Region</div>
+                    <div class="scenario-box">
+                        Situation: After a decade of armed conflict, Region X has destroyed infrastructure, traumatized populations, high youth unemployment, and mistrust of government. Religious tensions persist.
+                    </div>
+                    <p class="question-text">Which peacebuilding approach creates sustainable stability?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q38" value="a"> A) Military occupation</label>
+                        <label class="option"><input type="radio" name="q38" value="b"> B) Truth and reconciliation commissions, interfaith dialogue, vocational training for ex-combatants, and transparent institution-building</label>
+                        <label class="option"><input type="radio" name="q38" value="c"> C) Ignore the region</label>
+                        <label class="option"><input type="radio" name="q38" value="d"> D) Forced assimilation</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">39</span>
+                    <span class="hots-indicator">⭐⭐ Analyze</span>
+                    <div class="real-world-tag">Case Study: Coastal Fishing Village</div>
+                    <div class="scenario-box">
+                        Situation: In Visayas, dynamite fishing has destroyed coral reefs. Fish stocks collapsed, forcing fishers to illegal drug trade. Children suffer malnutrition, and women experience domestic violence linked to economic stress.
+                    </div>
+                    <p class="question-text">Which multi-pronged intervention addresses the interconnected crises?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q39" value="a"> A) Arrest all fishermen</label>
+                        <label class="option"><input type="radio" name="q39" value="b"> B) Marine protected areas, alternative livelihood training, family counseling services, and school feeding</label>
+                        <label class="option"><input type="radio" name="q39" value="c"> C) Import fish from other countries</label>
+                        <label class="option"><input type="radio" name="q39" value="d"> D) Relocate village to mountains</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">40</span>
+                    <span class="hots-indicator">⭐⭐ Synthesize</span>
+                    <div class="real-world-tag">Case Study: Indigenous Community</div>
+                    <div class="scenario-box">
+                        Situation: The Lumad community's ancestral lands are targeted for mining. Their traditional agriculture is disrupted, youth lose cultural identity, and external "development" brings alcohol/drug problems.
+                    </div>
+                    <p class="question-text">What rights-based development approach respects their dignity while addressing needs?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q40" value="a"> A) Force modernization</label>
+                        <label class="option"><input type="radio" name="q40" value="b"> B) Free, prior, informed consent for projects, culturally responsive education, indigenous rights protection, and sustainable livelihood support</label>
+                        <label class="option"><input type="radio" name="q40" value="c"> C) Evict them for conservation</label>
+                        <label class="option"><input type="radio" name="q40" value="d"> D) Ignore their traditions</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">41</span>
+                    <span class="hots-indicator">⭐⭐ Evaluate</span>
+                    <div class="real-world-tag">Case Study: Industrial Zone</div>
+                    <div class="scenario-box">
+                        Situation: A special economic zone attracts factories with tax breaks. Workers earn below living wages, suffer chemical exposure, and live in crowded dormitories. Local farms are converted, raising food prices.
+                    </div>
+                    <p class="question-text">How can this "development" be transformed to genuine progress?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q41" value="a"> A) Close all factories</label>
+                        <label class="option"><input type="radio" name="q41" value="b"> B) Living wage laws, occupational safety enforcement, workers' housing standards, and agricultural protection zones</label>
+                        <label class="option"><input type="radio" name="q41" value="c"> C) Reduce environmental regulations further</label>
+                        <label class="option"><input type="radio" name="q41" value="d"> D) Ban unions</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">42</span>
+                    <span class="hots-indicator">⭐⭐ Create</span>
+                    <div class="real-world-tag">Case Study: Island Province Energy Crisis</div>
+                    <div class="scenario-box">
+                        Situation: A remote province relies on expensive diesel generators. Blackouts disrupt hospitals and schools. Youth leave for cities. Shipping fuel causes occasional spills damaging fishing grounds.
+                    </div>
+                    <p class="question-text">Which sustainable energy transition plan best serves all sectors?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q42" value="a"> A) Build coal plant</label>
+                        <label class="option"><input type="radio" name="q42" value="b"> B) Solar microgrids with battery storage, training local technicians, and electric boat incentives</label>
+                        <label class="option"><input type="radio" name="q42" value="c"> C) Continue diesel dependence</label>
+                        <label class="option"><input type="radio" name="q42" value="d"> D) Abandon the province</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">43</span>
+                    <span class="hots-indicator">⭐⭐ Analyze</span>
+                    <div class="real-world-tag">Case Study: Refugee/IDP Camp</div>
+                    <div class="scenario-box">
+                        Situation: Displaced persons from natural disasters live in temporary camps for years. Children born there lack birth certificates, girls face early marriage, and men experience depression from unemployment.
+                    </div>
+                    <p class="question-text">What comprehensive human rights approach breaks the displacement cycle?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q43" value="a"> A) Keep them in camps permanently</label>
+                        <label class="option"><input type="radio" name="q43" value="b"> B) Legal identity programs, girls' education and protection, psychosocial support, and gradual integration/resettlement with livelihoods</label>
+                        <label class="option"><input type="radio" name="q43" value="c"> C) Force return to disaster areas</label>
+                        <label class="option"><input type="radio" name="q43" value="d"> D) Deny services to encourage leaving</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">44</span>
+                    <span class="hots-indicator">⭐⭐ Synthesize</span>
+                    <div class="real-world-tag">Case Study: Digital Divide</div>
+                    <div class="scenario-box">
+                        Situation: During the pandemic, students in rural areas without internet fell behind. Urban students with connectivity advanced. This gap persists post-pandemic, affecting university admission and employment.
+                    </div>
+                    <p class="question-text">Which structural solution addresses this educational inequality?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q44" value="a"> A) Blame students for not trying harder</label>
+                        <label class="option"><input type="radio" name="q44" value="b"> B) National broadband infrastructure, community learning hubs, teacher digital training, and device subsidies for low-income families</label>
+                        <label class="option"><input type="radio" name="q44" value="c"> C) Close all rural schools</label>
+                        <label class="option"><input type="radio" name="q44" value="d"> D) Return to pre-digital methods</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">45</span>
+                    <span class="hots-indicator">⭐⭐ Evaluate</span>
+                    <div class="real-world-tag">Case Study: Global Supply Chain</div>
+                    <div class="scenario-box">
+                        Situation: A Philippine garment factory exports to Europe. Audits reveal child labor in cotton sourcing, chemical dumping in rivers, and union-busting. European consumers demand ethical products.
+                    </div>
+                    <p class="question-text">What transformation creates genuine shared value across the supply chain?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q45" value="a"> A) Hide violations from consumers</label>
+                        <label class="option"><input type="radio" name="q45" value="b"> B) Blockchain traceability, living wages, environmental compliance, worker cooperatives, and consumer education</label>
+                        <label class="option"><input type="radio" name="q45" value="c"> C) Move factory to country with weaker laws</label>
+                        <label class="option"><input type="radio" name="q45" value="d"> D) Automate all jobs</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">46</span>
+                    <span class="hots-indicator">⭐⭐ Create</span>
+                    <div class="real-world-tag">Case Study: Climate Migration</div>
+                    <div class="scenario-box">
+                        Situation: Rising sea levels threaten a Pacific island nation. Saltwater intrusion destroys taro crops, freshwater lenses are contaminated, and youth are leaving for New Zealand and Australia.
+                    </div>
+                    <p class="question-text">Which comprehensive response respects both adaptation and dignity?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q46" value="a"> A) Wait for complete inundation before acting</label>
+                        <label class="option"><input type="radio" name="q46" value="b"> B) Managed retreat with dignity, climate-resilient infrastructure, skills training for host countries, and preservation of cultural heritage</label>
+                        <label class="option"><input type="radio" name="q46" value="c"> C) Build seawalls only</label>
+                        <label class="option"><input type="radio" name="q46" value="d"> D) Abandon all traditional practices</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">47</span>
+                    <span class="hots-indicator">⭐⭐ Analyze</span>
+                    <div class="real-world-tag">Case Study: Urban Food Desert</div>
+                    <div class="scenario-box">
+                        Situation: A low-income neighborhood has no grocery stores within 2km, only fast food and convenience stores. Diabetes rates are triple the city average. Youth have never seen vegetables growing.
+                    </div>
+                    <p class="question-text">Which systems approach creates sustainable food access?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q47" value="a"> A) Bus tickets to distant supermarkets</label>
+                        <label class="option"><input type="radio" name="q47" value="b"> B) Community gardens on vacant lots, mobile fresh produce markets, nutrition education in schools, and incentives for grocery stores to locate there</label>
+                        <label class="option"><input type="radio" name="q47" value="c"> C) Food delivery apps</label>
+                        <label class="option"><input type="radio" name="q47" value="d"> D) Ignore the problem</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">48</span>
+                    <span class="hots-indicator">⭐⭐ Evaluate</span>
+                    <div class="real-world-tag">Case Study: Extractive Industry</div>
+                    <div class="scenario-box">
+                        Situation: A mining company promises jobs and development to a poor rural town. After 10 years, the mine is depleted, aquifers are poisoned, and the company declares bankruptcy avoiding cleanup costs.
+                    </div>
+                    <p class="question-text">Which policy framework would have prevented this "resource curse"?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q48" value="a"> A) Trust company promises</label>
+                        <label class="option"><input type="radio" name="q48" value="b"> B) Environmental bonds paid upfront, local hiring quotas, diversified economy investments, and legally enforceable reclamation requirements</label>
+                        <label class="option"><input type="radio" name="q48" value="c"> C) Ban all mining</label>
+                        <label class="option"><input type="radio" name="q48" value="d"> D) Let the community figure it out</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">49</span>
+                    <span class="hots-indicator">⭐⭐ Synthesize</span>
+                    <div class="real-world-tag">Case Study: Aging Society</div>
+                    <div class="scenario-box">
+                        Situation: By 2030, 20% of the population will be over 65. The pension system is underfunded, family care structures are breaking down due to migration, and age discrimination prevents elderly employment.
+                    </div>
+                    <p class="question-text">Which multi-generational approach creates an age-friendly society?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q49" value="a"> A) Build more nursing homes</label>
+                        <label class="option"><input type="radio" name="q49" value="b"> B) Universal pension reform, age-friendly workplace policies, intergenerational community centers, and technology training for seniors</label>
+                        <label class="option"><input type="radio" name="q49" value="c"> C) Encourage emigration of elderly</label>
+                        <label class="option"><input type="radio" name="q49" value="d"> D) Reduce healthcare access</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">50</span>
+                    <span class="hots-indicator">⭐⭐ Create</span>
+                    <div class="real-world-tag">Case Study: Pandemic Preparedness</div>
+                    <div class="scenario-box">
+                        Situation: COVID-19 revealed gaps in: hospital capacity, supply chains for PPE, mental health services, and equitable vaccine distribution. The next pandemic is predicted within 10 years.
+                    </div>
+                    <p class="question-text">Which "One Health" approach builds resilient systems?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q50" value="a"> A) Return to normal and hope it doesn't happen</label>
+                        <label class="option"><input type="radio" name="q50" value="b"> B) Integrated human-animal-environmental health surveillance, local manufacturing capacity, mental health integration, and global equitable access agreements</label>
+                        <label class="option"><input type="radio" name="q50" value="c"> C) Close all borders permanently</label>
+                        <label class="option"><input type="radio" name="q50" value="d"> D) Privatize all healthcare</label>
+                    </div>
+                </div>
+            </div>
+
+            <button class="submit-btn" onclick="submitExam()">Submit Examination</button>
+        </div>
+    </div>
+
+    <script>
+        // Answer Key Data
+        const answerKey = {
+            // Section I: Identification (1-15)
+            1: { answer: "Sustainable Development Goals", type: "identification", options: ["sustainable development goals", "sdgs", "17 sustainable development goals"] },
+            2: { answer: "Climate Change", type: "identification", options: ["climate change", "global warming"] },
+            3: { answer: "90.3%", type: "identification", options: ["90.3%", "90.3 percent", "ninety point three percent"] },
+            4: { answer: "Hunger", type: "identification", options: ["hunger", "world hunger", "malnutrition"] },
+            5: { answer: "Corruption", type: "identification", options: ["corruption", "government corruption", "graft and corruption"] },
+            6: { answer: "Substance Abuse", type: "identification", options: ["substance abuse", "drug abuse", "addiction"] },
+            7: { answer: "Spiritual Violence", type: "identification", options: ["spiritual violence", "religious violence"] },
+            8: { answer: "Unemployment", type: "identification", options: ["unemployment", "unemployment rate"] },
+            9: { answer: "Lack of Education", type: "identification", options: ["lack of education", "educational deprivation", "out of school children"] },
+            10: { answer: "Pollution", type: "identification", options: ["pollution", "environmental pollution"] },
+            11: { answer: "United Nations", type: "identification", options: ["united nations", "un", "un organization"] },
+            12: { answer: "Emotional Violence", type: "identification", options: ["emotional violence", "psychological abuse"] },
+            13: { answer: "Climate Change", type: "identification", options: ["climate change", "destruction of nature"] },
+            14: { answer: "Malnutrition", type: "identification", options: ["malnutrition", "undernutrition", "overnutrition"] },
+            15: { answer: "Terrorism", type: "identification", options: ["terrorism", "terrorist attacks"] },
+            
+            // Section II: Multiple Choice (16-35)
+            16: { answer: "c", correctText: "SDG 13: Climate Action" },
+            17: { answer: "b", correctText: "Poverty and Lack of Economic Opportunity" },
+            18: { answer: "b", correctText: "Erosion of political and economic development" },
+            19: { answer: "b", correctText: "Unequal distribution and access due to poverty" },
+            20: { answer: "b", correctText: "Improved economic opportunities and education alignment" },
+            21: { answer: "b", correctText: "Spiritual/Cultural Violence" },
+            22: { answer: "b", correctText: "Water pollution affecting food security" },
+            23: { answer: "b", correctText: "National security prioritization" },
+            24: { answer: "b", correctText: "Emotional violence" },
+            25: { answer: "a", correctText: "SDG 1 (No Poverty), SDG 3 (Good Health), SDG 4 (Quality Education)" },
+            26: { answer: "b", correctText: "SDG 11: Sustainable Cities and Communities" },
+            27: { answer: "b", correctText: "Reducing inequality within and among countries through inclusive policies" },
+            28: { answer: "a", correctText: "SDG 2 (Zero Hunger) and SDG 15 (Life on Land)" },
+            29: { answer
